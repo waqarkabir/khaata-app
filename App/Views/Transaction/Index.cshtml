@@ -1,0 +1,108 @@
+﻿@model MajorTransactionViewModel
+@{
+    ViewData["Title"] = "Bill Entry Form";
+}
+
+<div class="card">
+    <div class="card-header fw-bolder text-left">New User</div>
+    <div class="card-body">
+        <div data-kt-stepper-element="content" class="current">
+            <!--begin::Wrapper-->
+            <form asp-action="Index" asp-controller="Transaction" method="post">
+                <div class="w-100 row">
+                    <!--begin::Input group-->
+                    <div class="fv-row mb-10 fv-plugins-icon-container mb-4 col-6">
+                        <!--begin::Label-->
+                        <label class="form-label required" asp-for="@Model.BillDate">Bill Date</label>
+                        <!--end::Label-->
+                        <!--begin::Input-->
+                        <input asp-for="@Model.BillDate" type="date" class="form-control form-control-lg form-control-solid" value="">
+                        <!--end::Input-->
+                        <div class="fv-plugins-message-container invalid-feedback"></div>
+                    </div>
+                    <!--end::Input group-->
+                    <!--begin::Input group-->
+                    <div class="fv-row mb-10 fv-plugins-icon-container mb-4 col-6">
+                        <!--begin::Label-->
+                        <label class="form-label required text-right" asp-for="@Model.Amount">Amount</label>
+                        <!--end::Label-->
+                        <!--begin::Input-->
+                        <input asp-for="@Model.Amount" class="form-control form-control-lg form-control-solid" value="">
+                        <!--end::Input-->
+                        <div class="fv-plugins-message-container invalid-feedback"></div>
+                    </div>
+                    <!--end::Input group-->
+                    <!--begin::Input group-->
+                    <div class="fv-row mb-10 fv-plugins-icon-container mb-4 col-6">
+                        <!--begin::Label-->
+                        <label class="form-label required text-right" asp-for="@Model.Remarks">Remarks</label>
+                        <!--end::Label-->
+                        <!--begin::Input-->
+                        <textarea asp-for="@Model.Remarks" class="form-control form-control-lg form-control-solid" value=""></textarea>
+                        <!--end::Input-->
+                        <div class="fv-plugins-message-container invalid-feedback"></div>
+                    </div>
+                    <!--end::Input group-->
+                    <!--begin::Input group-->
+                    <div class="fv-row mb-10 fv-plugins-icon-container mb-4  col-6">
+                        <h4 class="fw-bold mt-2 mb-3">
+                            Bill Distribution
+                        </h4>
+                        <div class="container">
+
+                            @foreach (var item in Model.BilledUsers)
+                            {
+                                <div class="col-lg-6 mt-1">
+
+                                    <div class="form-check form-check-custom form-check-solid form-check-sm">
+                                        <input class="form-check-input" type="checkbox" asp-for="@item.IsSelected" />
+                                        <label class="form-check-label" asp-for="@item.IsSelected">
+                                            @item.BilledUser.Name
+                                        </label>
+                                    </div>
+
+                                    @*<label asp-for="@Model.Roles[i].IsActive" class="checkbox checkbox-outline checkbox-success">
+                                <input type="checkbox" asp-for="@Model.Roles[i].IsActive" />
+                                <span class="mr-2"></span>@Model.Roles[i].Name
+                                </label>*@
+                                    <input type="hidden" asp-for="@item.BilledUser.Id" />
+                                    <input type="hidden" asp-for="@item.BilledUser.Name" />
+                                </div>
+                            }
+
+
+                        </div>
+                    </div>
+                    <!--end::Input group-->
+                    <div class="col-6 mb-5">
+                        <label class="form-label fw-bolder">Paid By</label>
+                        <select class="form-select form-select-solid"
+                                data-control="select2" data-placeholder="Select an option" data-allow-clear="true"
+                                asp-for="@Model.PaidBy" asp-items="@Model.UserList"
+                                aria-label="Select Paid By">
+                            <option value=""></option>
+                        </select>
+                    </div>
+
+
+                    <div class="float-end flex-stack pt-15 col-12">
+
+                        <!--begin::Wrapper-->
+                        <div>
+                            <button type="submit" class="btn btn-lg btn-primary me-3" data-kt-stepper-action="submit">
+                                <span class="indicator-label">
+                                    Submit
+                                </span>
+                            </button>
+                        </div>
+                        <!--end::Wrapper-->
+                    </div>
+
+
+                </div>
+            </form>
+            <!--end::Wrapper-->
+        </div>
+    </div>
+    <div class="card-footer"></div>
+</div>

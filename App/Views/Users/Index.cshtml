@@ -1,0 +1,44 @@
+﻿@model IEnumerable<User>
+@{
+    ViewData["Title"] = "Khaata - Users";
+}
+
+<div class="text-end"><a asp-controller="Users" asp-action="Create" asp-area="" class="btn-link">Add New</a></div>
+@if (Model.Any())
+{
+
+    <div>
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr class="bg-secondary">
+                    <td class="col-1 fw-bolder text-center">Id</td>
+                    <td class="col-4 fw-bolder font text-center">Name</td>
+                    <td class="col-2 fw-bolder font text-center">UserName</td>
+                    <td class="col-4 fw-bolder font text-center">Actions</td>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in @Model)
+                {
+                    <tr>
+                        <td class="text-center">@item.Id</td>
+                        <td class="text-center-">@item.Name</td>
+                        <td class="text-center">@item.Username</td>
+                        <td class="text-center p-0 justify-content-center">
+                            <span class="btn col-md-2 btn-sm btn-primary">Edit</span>
+                            <span class="btn col-md-2 btn-sm btn-danger">Delete</span>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+    </div>
+
+}
+else
+{
+    <div>
+        <h1>No User Found</h1>
+    </div>
+}

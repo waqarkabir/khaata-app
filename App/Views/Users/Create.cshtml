@@ -1,0 +1,81 @@
+﻿@model User
+@{
+    ViewData["Title"] = "New User";
+}
+
+<div class="card">
+    <div class="card-header fw-bolder text-left">New User</div>
+    <div class="card-body">
+        <div data-kt-stepper-element="content" class="current">
+            <!--begin::Wrapper-->
+            <div class="w-100">
+                <!--begin::Input group-->
+                <div class="fv-row mb-10 fv-plugins-icon-container mb-4">
+                    <!--begin::Label-->
+                    <label class="form-label required" asp-for="@Model.Name">Name</label>
+                    <!--end::Label-->
+                    <!--begin::Input-->
+                    <input asp-for="@Model.Name" class="form-control form-control-lg form-control-solid" value="">
+                    <!--end::Input-->
+                    <div class="fv-plugins-message-container invalid-feedback"></div>
+                </div>
+                <!--end::Input group-->
+                <!--begin::Input group-->
+                <div class="fv-row mb-10 fv-plugins-icon-container mb-4">
+                    <!--begin::Label-->
+                    <label class="form-label required" asp-for="@Model.Username">Username</label>
+                    <!--end::Label-->
+                    <!--begin::Input-->
+                    <input asp-for="@Model.Username" class="form-control form-control-lg form-control-solid" value="">
+                    <!--end::Input-->
+                    <div class="fv-plugins-message-container invalid-feedback"></div>
+                </div>
+                <!--end::Input group-->
+                <!--begin::Input group-->
+                <div class="fv-row mb-10 fv-plugins-icon-container mb-4">
+                    <!--begin::Label-->
+                    <label class="d-flex align-items-center form-label" asp-for="@Model.Password">
+                        Password
+                    </label>
+                    <!--end::Label-->
+                    <!--begin::Input-->
+                    <input asp-for="@Model.Password" type="password" class="form-control form-control-lg form-control-solid-" value="">
+                    <!--end::Input-->
+                    <div class="fv-plugins-message-container invalid-feedback"></div>
+                </div>
+                <!--end::Input group-->
+                <!--begin::Input group-->
+                <div class="fv-row mb-10 fv-plugins-icon-container mb-4">
+                    <!--begin::Label-->
+                    <label class="d-flex align-items-center form-label" asp-for="@Model.ConfirmPassword">
+                        Confirm Password
+                    </label>
+                    <!--end::Label-->
+                    <!--begin::Input-->
+                    <input asp-for=@Model.ConfirmPassword type="password" class="form-control form-control-lg form-control-solid-" value="">
+                    <!--end::Input-->
+                    <div class="fv-plugins-message-container invalid-feedback"></div>
+                </div>
+                <!--end::Input group-->
+
+
+                <div class="float-end flex-stack pt-15">
+
+                    <!--begin::Wrapper-->
+                    <div>
+                        <button type="button" class="btn btn-lg btn-primary me-3" data-kt-stepper-action="submit">
+                            <span class="indicator-label">
+                                Submit
+                            </span>
+                        </button>
+                    </div>
+                    <!--end::Wrapper-->
+                </div>
+
+
+            </div>
+            <!--end::Wrapper-->
+        </div>
+    </div>
+    <div class="card-footer"></div>
+</div>
