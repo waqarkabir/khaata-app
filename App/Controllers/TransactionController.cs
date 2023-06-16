@@ -24,13 +24,13 @@ namespace App.Controllers
                 BilledUser = p,
                 IsSelected = false,
 
-            }).ToList();
+            }).OrderBy(p => p.BilledUser.Name).ToList();
 
             var userlist = _dbcontext.Users.Where(a => a.IsActive == true).Select(p => new SelectListItem
             {
                 Value = p.Id.ToString(),
-                Text = p.Name.ToString(),
-            }).ToList();
+                Text = p.Name,
+            }).OrderBy(p => p.Text).ToList();
 
             model.BilledUsers = userVM;
             model.UserList = userlist;
