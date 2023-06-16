@@ -50,14 +50,14 @@
                         </h4>
                         <div class="container">
 
-                            @foreach (var item in Model.BilledUsers)
+                            @for (var i = 0; i < Model.BilledUsers.Count(); i++)
                             {
                                 <div class="col-lg-6 mt-1">
 
                                     <div class="form-check form-check-custom form-check-solid form-check-sm">
-                                        <input class="form-check-input" type="checkbox" asp-for="@item.IsSelected" />
-                                        <label class="form-check-label" asp-for="@item.IsSelected">
-                                            @item.BilledUser.Name
+                                        <input class="form-check-input" type="checkbox" asp-for="@Model.BilledUsers[i].IsSelected" />
+                                        <label class="form-check-label" asp-for="@Model.BilledUsers[i].IsSelected">
+                                            @Model.BilledUsers[i].BilledUser.Name
                                         </label>
                                     </div>
 
@@ -65,8 +65,8 @@
                                 <input type="checkbox" asp-for="@Model.Roles[i].IsActive" />
                                 <span class="mr-2"></span>@Model.Roles[i].Name
                                 </label>*@
-                                    <input type="hidden" asp-for="@item.BilledUser.Id" />
-                                    <input type="hidden" asp-for="@item.BilledUser.Name" />
+                                    <input type="hidden" asp-for="@Model.BilledUsers[i].BilledUser.Id" />
+                                    <input type="hidden" asp-for="@Model.BilledUsers[i].BilledUser.Name" />
                                 </div>
                             }
 

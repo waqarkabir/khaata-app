@@ -22,6 +22,7 @@ namespace App.Models
         [Compare("Password", ErrorMessage = "Password must match")]
         public string ConfirmPassword { get; set; }
 
+        public decimal GrandBalance { get; set; }
         public bool IsActive { get; set; }
     }
 }

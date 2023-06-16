@@ -17,7 +17,7 @@ namespace App.Controllers
         // GET: UsersController
         public ActionResult Index()
         {
-            var model = _context.Users.ToList();
+            var model = _context.Users.ToList().OrderByDescending(a=>a.GrandBalance);
             return View(model);
         }
 

@@ -3,7 +3,7 @@
     ViewData["Title"] = "Khaata - Users";
 }
 
-<div class="text-end"><a asp-controller="Users" asp-action="Create" asp-area="" class="btn-link">Add New</a></div>
+<div class="text-end"><a asp-controller="Users" asp-action="Create" asp-area="" class=" btn btn-success">Add New User</a></div>
 @if (Model.Any())
 {
 
@@ -14,6 +14,7 @@
                     <td class="col-1 fw-bolder text-center">Id</td>
                     <td class="col-4 fw-bolder font text-center">Name</td>
                     <td class="col-2 fw-bolder font text-center">UserName</td>
+                    <td class="col-2 fw-bolder font text-center">Balance</td>
                     <td class="col-4 fw-bolder font text-center">Actions</td>
                 </tr>
             </thead>
@@ -24,6 +25,7 @@
                         <td class="text-center">@item.Id</td>
                         <td class="text-center-">@item.Name</td>
                         <td class="text-center">@item.Username</td>
+                        <td class="text-center">@item.GrandBalance</td>
                         <td class="text-center p-0 justify-content-center">
                             <span class="btn col-md-2 btn-sm btn-primary">Edit</span>
                             <span class="btn col-md-2 btn-sm btn-danger">Delete</span>

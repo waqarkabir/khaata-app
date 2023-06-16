@@ -10,9 +10,9 @@ namespace App.Models
         public decimal Amount { get; set; }
         public int PaidBy { get; set; }
         public DateTime BillDate { get; set; }
-        public IEnumerable<UserViewModel> BilledUsers { get; set; }
+        public List<UserViewModel> BilledUsers { get; set; }
 
-        public IEnumerable<SelectListItem> UserList { get; set; }
+        public List<SelectListItem> UserList { get; set; }
 
 
     }
