@@ -53,29 +53,31 @@ namespace App.Controllers
             });
             _dbcontext.SaveChanges();
 
-            //Console.WriteLine($"\n\n\n\n The new ID is '{newtransaction.Entity.Id}' \n\n\n\n");
-
             var usercount = model.BilledUsers.Where(p => p.IsSelected == true).Count();
             var perpersonshare = model.Amount / usercount;
 
             //insert each transaction in user transaction
-            foreach (var item in model.BilledUsers.Where(p => p.IsSelected == true))
+            foreach (var item in model.BilledUsers)
             {
                 var user = _dbcontext.Users.First(u => u.Id == item.BilledUser.Id);
                 var creditamount = newtransaction.Entity.PaidBy == item.BilledUser.Id ? model.Amount : 0;
-                var newusertransaction = _dbcontext.UserTransactions.Add(new UserTransaction()
+                var debitamount = item.IsSelected ? perpersonshare : 0;
+                if (item.IsSelected || newtransaction.Entity.PaidBy == item.BilledUser.Id)
                 {
-                    user = user,
-                    MajortransactionId = newtransaction.Entity.Id,
-                    Debit = perpersonshare,
-                    Credit = creditamount,
-                    Balance = creditamount - perpersonshare,
-                });
+                    var newusertransaction = _dbcontext.UserTransactions.Add(new UserTransaction()
+                    {
+                        user = user,
+                        MajortransactionId = newtransaction.Entity.Id,
+                        Debit = debitamount,
+                        Credit = creditamount,
+                        Balance = creditamount - perpersonshare,
+                    });
 
-                //Now update the Grand balance in user table
-                user.GrandBalance = user.GrandBalance + newusertransaction.Entity.Balance;
-                _dbcontext.Users.Update(user);
-                _dbcontext.SaveChanges();
+                    //Now update the Grand balance in user table
+                    user.GrandBalance = user.GrandBalance + newusertransaction.Entity.Balance;
+                    _dbcontext.Users.Update(user);
+                    _dbcontext.SaveChanges();
+                }
             }
 
 
