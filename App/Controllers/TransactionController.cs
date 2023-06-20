@@ -85,5 +85,12 @@ namespace App.Controllers
         }
 
 
+        public async Task<string> TotalData()
+        {
+            
+
+            return "";
+        }
+
     }
 }
