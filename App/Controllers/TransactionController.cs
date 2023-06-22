@@ -1,17 +1,21 @@
 ﻿using App.Models;
+using App.Repositories;
 using App.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using System.Data;
 
 namespace App.Controllers
 {
     public class TransactionController : Controller
     {
         public KhaataDbContext _dbcontext { get; set; }
+        public IConfiguration _config { get; set; }
 
-        public TransactionController(KhaataDbContext dbcontext)
+        public TransactionController(KhaataDbContext dbcontext, IConfiguration config)
         {
             _dbcontext = dbcontext;
+            _config = config;
         }
 
         [HttpGet]
@@ -85,12 +89,14 @@ namespace App.Controllers
         }
 
 
-        public async Task<string> TotalData()
+        #region Load Data
+        [HttpGet]
+        public IActionResult GetData()
         {
-            
-
-            return "";
+            return ViewComponent("KhaataList");
         }
+        #endregion
+
 
     }
 }

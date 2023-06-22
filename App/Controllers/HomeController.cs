@@ -15,7 +15,7 @@ namespace App.Controllers
 
         public IActionResult Index()
         {
-            return View();
+            return RedirectToAction("Index","Transaction");
         }
 
         public IActionResult Privacy()
