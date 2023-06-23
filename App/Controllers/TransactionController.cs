@@ -64,8 +64,9 @@ namespace App.Controllers
             foreach (var item in model.BilledUsers)
             {
                 var user = _dbcontext.Users.First(u => u.Id == item.BilledUser.Id);
-                var creditamount = newtransaction.Entity.PaidBy == item.BilledUser.Id ? model.Amount : 0;
-                var debitamount = item.IsSelected ? perpersonshare : 0;
+                decimal creditamount, debitamount;
+                    creditamount = newtransaction.Entity.PaidBy == item.BilledUser.Id ? model.Amount : 0;
+                    debitamount = item.IsSelected ? perpersonshare : 0;
                 if (item.IsSelected || newtransaction.Entity.PaidBy == item.BilledUser.Id)
                 {
                     var newusertransaction = _dbcontext.UserTransactions.Add(new UserTransaction()

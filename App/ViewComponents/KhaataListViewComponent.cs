@@ -38,8 +38,6 @@ namespace WebApp.Areas.Admin.ViewComponents
             khaata.khaataList = table;
             khaata.userlist = await _context.Users.Where(a => a.IsActive == true).ToListAsync();
 
-            Console.WriteLine(table.Rows[0][0].ToString());
-            
             return khaata;
             
         }

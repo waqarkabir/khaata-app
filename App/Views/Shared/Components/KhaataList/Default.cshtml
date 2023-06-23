@@ -3,14 +3,13 @@
     Layout = null;
 }
 
-
 <table class="table table-bordered table-hover table-striped- my-4" id="khaataTable" style="">
     <thead class="bg-opacity-80 bg-secondary text-white">
         <tr style="vertical-align:middle !important;">
             <td class="flex-xl-wrap fw-bolder text-center col-1" style="display:none;">Date</td>
             <td class="flex-xl-wrap fw-bolder text-center col-1">Date</td>
             <td class="flex-xl-wrap fw-bolder text-center col-1">Amount<br /> (Rs.)</td>
-            <td class="flex-xl-wrap fw-bolder text-center col-1">Paid <br/> By</td>
+            <td class="flex-xl-wrap fw-bolder text-center col-1">Paid <br /> By</td>
             <td class="flex-xl-wrap fw-bolder text-center " style="display:none;">MajorTransId</td>
             @if (Model.userlist.Any())
             {
@@ -22,30 +21,24 @@
         </tr>
     </thead>
     <tbody class="border-bottom border-dark">
-        @if (@Model.khaataList.Rows.Count > 0)
+        @for (int index = 0; index < @Model.khaataList.Rows.Count; index++)
         {
-            @for (int index = 0; index < @Model.khaataList.Rows.Count; index++)
-            {
-                <tr class="border-0" style="vertical-align:middle !important;">
-                    <td class="text-center text-white bg-secondary" style="display:none;">@Convert.ToDateTime(@Model.khaataList.Rows[index][0]).ToString("dd-MMM-yyyy")</td>
-                    <td class="text-center text-white bg-secondary">@Convert.ToDateTime(@Model.khaataList.Rows[index][1]).ToString("dd-MMM-yyyy")</td>
-                    <td class="text-center text-white bg-secondary">@Model.khaataList.Rows[index][2]</td>
-                    <td class="text-center text-white bg-secondary">@Model.khaataList.Rows[index][3]</td>
-                    <td class="text-center text-white bg-secondary" style="display:none !important;">@Model.khaataList.Rows[index][4]</td>
-                    @for (var j = 5; j < @Model.khaataList.Columns.Count; j++)
-                    {
+            <tr class="border-0" style="vertical-align:middle !important;">
+                <td class="text-center text-white bg-secondary" style="display:none;">@Convert.ToDateTime(@Model.khaataList.Rows[index][0]).ToString("dd-MMM-yyyy")</td>
+                <td class="text-center text-white bg-secondary">@Convert.ToDateTime(@Model.khaataList.Rows[index][1]).ToString("dd-MMM-yyyy")</td>
+                <td class="text-center text-white bg-secondary">@Model.khaataList.Rows[index][2]</td>
+                <td class="text-center text-white bg-secondary">@Model.khaataList.Rows[index][3]</td>
+                <td class="text-center text-white bg-secondary" style="display:none !important;">@Model.khaataList.Rows[index][4]</td>
+                @for (var j = 5; j < @Model.khaataList.Columns.Count; j++)
+                {
 
-                        var bg = j % 2 == 0 ? "bg-light" : "bg-white";
+                    var bg = j % 2 == 0 ? "bg-light" : "bg-white";
 
-                        <td class="text-center text-black @bg">@Model.khaataList.Rows[index][j]</td>
-                    }
-                </tr>
-            }
+                    <td class="text-center text-black @bg">@Model.khaataList.Rows[index][j]</td>
+                }
+            </tr>
         }
-        else
-        {
-            <div class="text-danger"> No Data Found</div>
-        }
+        
 
     </tbody>
 
