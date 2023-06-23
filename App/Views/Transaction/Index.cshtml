@@ -14,9 +14,17 @@
 }
 
     <div class="row">
+
         <div class="card px-0 col-12">
-            <div class="card-header text-left"><p class="card-title fw-bold">New Transaction</p></div>
-            <div class="card-body">
+            <div class="card-header mx-0 text-left row" id="NewKhaataEntryCardHeader">
+                <div class="card-title pt-1 px-0 text-capitalize fw-bold">
+                    Click here for new transaction
+                <div class="float-end">
+                    <i class="fa fa-plus"></i>
+                </div>
+                </div>
+            </div>
+            <div class="card-body" id="NewKhaataEntryCardBody">
                 <div data-kt-stepper-element="content" class="current">
                     <!--begin::Wrapper-->
                     <form asp-action="Index" asp-controller="Transaction" method="post">
@@ -122,6 +130,12 @@
     <script type="text/javascript">
 
         $(function() {
+
+            $('#NewKhaataEntryCardBody').hide();
+            $('#NewKhaataEntryCardHeader').click(function() {
+                $('#NewKhaataEntryCardBody').slideToggle();
+            });
+
             $.ajax({
                 url: '/Transaction/GetData',
                 type: 'GET',
