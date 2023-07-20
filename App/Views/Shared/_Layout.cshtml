@@ -32,7 +32,7 @@
                             <a class="nav-link text-dark" id="BillEntryPage" asp-area="" asp-controller="Transaction" asp-action="Index">Bill Entry</a>
                         </li>
                     </ul>
-                    <partial name="_LoginPartial" />
+                   @* <partial name="_LoginPartial" />*@
                 </div>
             </div>
         </nav>
@@ -45,7 +45,7 @@
 
     <footer class="border-top footer text-muted">
         <div class="container justify-self-center">
-            &copy; SAD Group, Software Division, DICT, PAEC HQs - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            &copy; @DateTime.Now.Year Design Group, Software Division, DICT, PAEC HQs @*- <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>*@
         </div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>

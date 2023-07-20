@@ -3,47 +3,57 @@
     ViewData["Title"] = "Khaata - Users";
 }
 
-<div class="text-end"><a asp-controller="Users" asp-action="Create" asp-area="" class=" btn btn-success">Add New User</a></div>
-@if (Model.Any())
-{
+<div class="text-end"><a asp-controller="Users" asp-action="Create" asp-area="" class=" btn btn-outline-primary m-2"><i class="fa fa-plus"></i> &nbsp; Add New User</a></div>
+<div class="card pb-0">
+    <div class="card-header">
+        <div class="card-title text-start">
+            <h4>    Users</h4>
+        </div>
+    </div>
+    <div class="card-body p-0">
 
-    <div>
-        <table class="table table-bordered table-striped">
-            <thead>
-                <tr class="bg-gray-" style="background-color:lightgray">
-                    <td class="col-1 fw-bolder text-center">Id</td>
-                    <td class="col-4 fw-bolder font text-center">Name</td>
-                    <td class="col-2 fw-bolder font text-center">UserName</td>
-                    <td class="col-2 fw-bolder font text-center">Balance</td>
-                    <td class="col-4 fw-bolder font text-center">Actions</td>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var item in @Model)
-                {
-                    <tr>
-                        <td class="text-center">@item.Id</td>
-                        <td class="text-center-">@item.Name</td>
-                        <td class="text-center">@item.Username</td>
-                        <td class="text-center">@item.GrandBalance</td>
-                        <td class="text-center p-0 justify-content-center">
-                            <span class="btn col-md-2 btn-sm btn-primary">Edit</span>
-                            <span class="btn col-md-2 btn-sm btn-danger">Delete</span>
-                        </td>
+        @if (Model.Any())
+        {
+            <table class="table table-bordered- table-striped m-0">
+                <thead>
+                    <tr class="" style="background-color:lightgray">
+                        <td class="col-1 fw-bolder text-center">Id</td>
+                        <td class="col-4 fw-bolder font text-start">Name</td>
+                        <td class="col-2 fw-bolder font text-center">UserName/PIN</td>
+                        <td class="col-2 fw-bolder font text-center">Balance</td>
+                        <td class="col-4 fw-bolder font text-center">Actions</td>
                     </tr>
-                }
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                    @foreach (var item in @Model)
+                    {
+                        <tr>
+                            <td class="text-center" style="vertical-align:middle;">@item.Id</td>
+                            <td class="fw-bold" style="vertical-align:middle;">@item.Name</td>
+                            <td class="text-center" style="vertical-align:middle;">@item.Username</td>
+                            @{
+                                var danger = @item.GrandBalance >= 0 ? "text-success" : "text-danger";
+                                        <td class="text-center fw-bold @danger"  style="vertical-align:middle;">@item.GrandBalance</td>
+                            }
+                            <td class="text-center d-sm-flex-inline  d-md-block d-lg-flex">
+                                <span class="btn col-lg-5 d-lg-flex- col-md-8 btn-sm btn-primary m-sm-1" ><i class="fa fa-edit"></i>&nbsp;Edit</span>
+                                <span class="btn col-lg-5  col-md-8 btn-sm btn-danger m-sm-1"><i class="fa fa-trash"></i>&nbsp; Delete</span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <div>
+                <h1>No User Found</h1>
+            </div>
+        }
 
     </div>
 
-}
-else
-{
-    <div>
-        <h1>No User Found</h1>
-    </div>
-}
+</div>
 
 
 @section Scripts{
