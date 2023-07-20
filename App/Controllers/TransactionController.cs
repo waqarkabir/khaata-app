@@ -54,6 +54,7 @@ namespace App.Controllers
                 TransactionDate = DateTime.Now,
                 Remarks = model.Remarks,
                 PaidBy = _dbcontext.Users.First(p => p.Id == model.PaidBy).Id,
+                IPAddress = "",
             });
             _dbcontext.SaveChanges();
 
