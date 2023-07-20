@@ -1,4 +1,5 @@
 ﻿using App.Models;
+using App.ViewModels;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -17,7 +18,7 @@ namespace App.Controllers
         // GET: UsersController
         public ActionResult Index()
         {
-            var model = _context.Users.ToList().OrderByDescending(a => a.GrandBalance);
+            var model = _context.Users.ToList().OrderBy(a => a.GrandBalance);
             return View(model);
         }
 
@@ -34,14 +35,12 @@ namespace App.Controllers
         {
             try
             {
-
                 _context.Users.Add(new User()
                 {
                     GrandBalance = usermodel.GrandBalance,
                     Name = usermodel.Name,
                     Username = usermodel.Username,
                     Password=usermodel.Password,
-                    
                     IsActive = true,
                 });
 

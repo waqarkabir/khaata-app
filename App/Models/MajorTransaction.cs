@@ -7,6 +7,7 @@
         public decimal Amount { get; set; }
         public int PaidBy { get; set; }
         public DateTime BillDate { get; set; }
+        public string IPAddress { get; set; }
         public DateTime TransactionDate { get; set; }
     }
 }
